@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 import fastapi
 import uvicorn
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import Depends, HTTPException, Request
 from fastapi.responses import FileResponse
 from fastapi.security import HTTPBearer
@@ -18,6 +19,8 @@ from tts_handler import DADOS_MODELOS, MAPEAMENTO_VOZES, gerar_audio
 from utils import CHAVE_API, EXIGIR_CHAVE_API, TIPOS_MIME_AUDIO, obter_env_bool
 
 app = fastapi.FastAPI(title='Multivozes BR Engine', version='2.1.0')
+# CORS para o Lumen, inclusive quando aberto como arquivo local.
+app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_methods=['GET', 'POST', 'OPTIONS'], allow_headers=['Authorization', 'Content-Type'])
 logger = logging.getLogger('multivozes')
 PORTA = int(os.getenv('PORT', DEFAULT_CONFIGS['PORT']))
 # Padrão seguro: só o próprio computador acessa. Docker define HOST=0.0.0.0.
