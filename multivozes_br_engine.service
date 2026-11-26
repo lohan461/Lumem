@@ -1,0 +1,23 @@
+# Ajuste User, Group e caminhos se instalar em outra pasta.
+[Unit]
+Description=Multivozes BR Engine
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=multivozes
+Group=multivozes
+WorkingDirectory=/opt/multivozes_br_engine
+ExecStart=/opt/multivozes_br_engine/.venv/bin/python main.py
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=100
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
